@@ -39,3 +39,5 @@ INSERT INTO sales VALUES
 (9003, 903, 20000.00),
 (9004, 904, 25000.00),
 (9005, 905, 60000.00);
+
+SELECT d.department_name,ROUND(SUM(s.amount), 2) AS total_sales FROM departments d INNER JOIN employees e ON d.department_id = e.department_id INNER JOIN sales s ON e.employee_id = s.employee_id GROUP BY d.department_id, d.department_name HAVING SUM(s.amount) > 50000;
